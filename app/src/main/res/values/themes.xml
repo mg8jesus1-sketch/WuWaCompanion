@@ -1,0 +1,15 @@
+<resources>
+    <!-- Tema base de la ventana; los colores de Compose están en ui/theme. -->
+    <style name="Theme.WuWaCompanion" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/wuwa_night</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <!-- Tema de arranque (API de SplashScreen). -->
+    <style name="Theme.WuWaCompanion.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/wuwa_night</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.WuWaCompanion</item>
+    </style>
+</resources>
