@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Onda estilizada dentro de un anillo: icono original, no del juego. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:strokeColor="#4FE3E8" android:strokeWidth="3"
+        android:pathData="M54,30a24,24 0,1 1,0 48a24,24 0,1 1,0 -48z" />
+    <path android:strokeColor="#E6C36A" android:strokeWidth="3.5" android:strokeLineCap="round"
+        android:pathData="M38,58c5,-10 11,-10 16,0s11,10 16,0" />
+    <path android:strokeColor="#4FE3E8" android:strokeWidth="2" android:strokeLineCap="round"
+        android:pathData="M42,48c4,-6 8,-6 12,0s8,6 12,0" />
+</vector>
