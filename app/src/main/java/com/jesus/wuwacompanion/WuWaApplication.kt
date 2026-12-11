@@ -1,6 +1,15 @@
 package com.jesus.wuwacompanion
 
 import android.app.Application
+import com.jesus.wuwacompanion.di.AppContainer
 
-/** Punto de entrada de la app. En la Etapa 4 creará el contenedor de dependencias (di). */
-class WuWaApplication : Application()
+/** Crea el contenedor de dependencias una sola vez para toda la app. */
+class WuWaApplication : Application() {
+    lateinit var container: AppContainer
+        private set
+
+    override fun onCreate() {
+        super.onCreate()
+        container = AppContainer(this)
+    }
+}
