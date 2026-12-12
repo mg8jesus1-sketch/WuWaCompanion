@@ -15,7 +15,10 @@ android {
     defaultConfig {
         applicationId = "com.jesus.wuwacompanion"
         minSdk = 26
-        targetSdk = 37
+        // Se mantiene en 36: con targetSdk 37 (Android 17) Android bloquea el acceso a la red
+        // local (incluido 10.0.2.2, el PC visto desde el emulador) salvo que el usuario conceda
+        // ACCESS_LOCAL_NETWORK. Con 36, el permiso INTERNET basta para hablar con la API local.
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 

@@ -23,7 +23,7 @@ Proyecto académico sin afiliación con Kuro Games.
 | Android Gradle Plugin | 9.5.3 (Kotlin integrado) |
 | Gradle | 9.6.0 |
 | Kotlin | 2.5.0 |
-| compileSdk / targetSdk / minSdk | 37.2 / 37 / 26 |
+| compileSdk / targetSdk / minSdk | 37.2 / 36 / 26 |
 | Jetpack Compose (BOM) + Material 3 | 2026.12.00 |
 | Navigation 3 | 1.2.2 |
 | Lifecycle (ViewModel, StateFlow en Compose) | 2.11.1 |
@@ -93,6 +93,8 @@ Todas las pantallas de datos muestran carga, error con botón de reintentar y es
   ```
 
 ## Limitaciones conocidas
+
+- `targetSdk` es 36 a propósito. Con 37, Android 17 exige el permiso de red local (`ACCESS_LOCAL_NETWORK`) para conectar con `10.0.2.2` o con la IP del PC, y sin él las peticiones caducan.
 
 - Los datos del juego vienen de un conjunto de la comunidad: algunos campos dicen "Unknown" y la mayoría de resonadores no tienen habilidades. La app muestra lo que haya.
 - `release` usa la misma `BASE_URL` local hasta que la API se despliegue en un servidor público.
