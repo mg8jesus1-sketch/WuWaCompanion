@@ -12,6 +12,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Diamond
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -31,6 +34,7 @@ import com.jesus.wuwacompanion.ui.components.AttributeBadge
 import com.jesus.wuwacompanion.ui.components.GlowCard
 import com.jesus.wuwacompanion.ui.components.RarityStars
 import com.jesus.wuwacompanion.ui.components.RemoteImage
+import com.jesus.wuwacompanion.ui.theme.Gold
 import com.jesus.wuwacompanion.ui.theme.Night
 import com.jesus.wuwacompanion.ui.theme.TextPrimary
 import com.jesus.wuwacompanion.ui.theme.TextSecondary
@@ -50,7 +54,8 @@ fun HeroHeader(username: String, imageUrl: String?, modifier: Modifier = Modifie
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.6f to Color.Transparent, 1f to Night)))
         Column(Modifier.align(Alignment.CenterStart).padding(start = 20.dp)) {
             Text("BIENVENIDO,", style = MaterialTheme.typography.labelSmall, color = TextSecondary)
-            Text(username.ifBlank { "Rover" }, style = MaterialTheme.typography.headlineMedium, color = TextPrimary)
+            Text(username.ifBlank { "Rover" }, style = MaterialTheme.typography.headlineLarge, color = TextPrimary)
+            Ornament(Modifier.padding(top = 6.dp))
         }
     }
 }
@@ -101,8 +106,8 @@ fun AttributeRow(attribute: Attribute, modifier: Modifier = Modifier) {
             Box(
                 Modifier
                     .size(44.dp)
-                    .background(Brush.radialGradient(listOf(color.copy(alpha = 0.35f), Color.Transparent)), CircleShape)
-                    .border(1.dp, color.copy(alpha = 0.6f), CircleShape),
+                    .background(color.copy(alpha = 0.08f), CircleShape)
+                    .border(1.dp, color.copy(alpha = 0.7f), CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(attributeIcon(attribute.name), contentDescription = null, tint = color, modifier = Modifier.size(24.dp))
@@ -117,5 +122,15 @@ fun AttributeRow(attribute: Attribute, modifier: Modifier = Modifier) {
                 )
             }
         }
+    }
+}
+
+/** Línea decorativa con un rombo central, bajo el saludo. */
+@Composable
+private fun Ornament(modifier: Modifier = Modifier) {
+    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.width(48.dp).height(1.dp).background(Gold.copy(alpha = 0.7f)))
+        Icon(Icons.Rounded.Diamond, contentDescription = null, tint = Gold, modifier = Modifier.padding(horizontal = 6.dp).size(12.dp))
+        Box(Modifier.width(48.dp).height(1.dp).background(Gold.copy(alpha = 0.7f)))
     }
 }

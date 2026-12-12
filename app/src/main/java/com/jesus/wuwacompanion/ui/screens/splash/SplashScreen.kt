@@ -64,7 +64,6 @@ private fun SplashContent() {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(24.dp)) {
             Canvas(Modifier.size(120.dp)) {
-                drawCircle(Cyan.copy(alpha = 0.25f * pulse), radius = size.minDimension / 2 * pulse)
                 drawCircle(Cyan, radius = size.minDimension / 2.6f, style = Stroke(width = 3.dp.toPx()))
                 drawCircle(Gold, radius = size.minDimension / 4.5f * pulse, style = Stroke(width = 2.dp.toPx()))
             }

@@ -62,7 +62,7 @@ Paquete base: `com.jesus.wuwacompanion`.
 | `uistate` | `UiState` (Loading, Success, Error), `AuthUiState`, `SplashUiState`, `AuthFormState`, `DashboardData`, `ResonatorFilterOptions` | Estados de pantalla como `sealed interface` y mensajes de error en español. |
 | `viewmodel` | Un ViewModel por pantalla, `AuthValidator` | Lógica de presentación, búsqueda con espera de 300 ms, filtros, favoritos y validación de formularios. |
 | `navigation` | `Routes`, `AppNavigator`, `TopLevelDestination`, `AppNavHost` | Claves de ruta serializables, operaciones sobre la pila, barra inferior y `NavDisplay`. |
-| `ui/theme` | `Color`, `Type`, `Theme` | Tema oscuro con acentos cian y dorado, color por atributo y por rareza. |
+| `ui/theme` | `Color`, `Type`, `Theme`, `AttributeIcons` | Tema oscuro, tipografía Cinzel + serif, color e icono por atributo y color por rareza. |
 | `ui/components` | `GlowCard`, `RemoteImage`, `ResonatorCard`, `RarityStars`, `AttributeBadge`, `SearchField`, `FilterRow`, `LoadingView`, `ErrorView`, `EmptyView`, `WuWaTopBar`, `FavoriteButton`, `SectionHeader`, `WuWaBackground` | Componentes reutilizables por todas las pantallas. |
 | `ui/screens/*` | Una carpeta por pantalla | Cada una tiene un `XScreen` que obtiene su ViewModel y un contenido sin estado, más sus componentes propios. |
 
@@ -91,6 +91,10 @@ Todas las pantallas de datos muestran carga, error con botón de reintentar y es
   ```bash
   WUWA_API_URL=http://localhost:3000/api/ ./gradlew testDebugUnitTest
   ```
+
+## Créditos
+
+- Fuente [Cinzel](https://github.com/NDISCOVER/Cinzel) (SIL Open Font License 1.1, ver `licenses/Cinzel-OFL.txt`).
 
 ## Limitaciones conocidas
 

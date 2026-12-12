@@ -13,15 +13,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.jesus.wuwacompanion.ui.theme.Cyan
 import com.jesus.wuwacompanion.ui.theme.CyanDim
+import com.jesus.wuwacompanion.ui.theme.NightOutline
 import com.jesus.wuwacompanion.ui.theme.NightSurface
 import com.jesus.wuwacompanion.ui.theme.TextPrimary
 import com.jesus.wuwacompanion.ui.theme.TextSecondary
-import com.jesus.wuwacompanion.ui.theme.Violet
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
@@ -122,10 +121,10 @@ fun AppNavHost() {
 @Composable
 private fun WuWaBottomBar(current: TopLevelDestination, onSelect: (TopLevelDestination) -> Unit) {
     NavigationBar(
-        containerColor = NightSurface.copy(alpha = 0.97f),
+        containerColor = NightSurface,
         modifier = Modifier.drawBehind {
             drawLine(
-                brush = Brush.horizontalGradient(listOf(Color.Transparent, Violet, Cyan, Color.Transparent)),
+                color = NightOutline,
                 start = Offset(0f, 0f),
                 end = Offset(size.width, 0f),
                 strokeWidth = 1.dp.toPx(),

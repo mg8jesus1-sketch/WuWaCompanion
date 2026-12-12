@@ -1,6 +1,9 @@
 package com.jesus.wuwacompanion.ui.components
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -29,7 +32,8 @@ fun SectionHeader(
     onAction: (() -> Unit)? = null,
 ) {
     Row(modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-        Icon(Icons.Rounded.Diamond, contentDescription = null, tint = Cyan, modifier = Modifier.size(14.dp))
+        Spacer(Modifier.width(3.dp).height(18.dp).background(Cyan))
+        Icon(Icons.Rounded.Diamond, contentDescription = null, tint = Cyan, modifier = Modifier.padding(start = 8.dp).size(14.dp))
         Text(
             title.uppercase(),
             style = MaterialTheme.typography.labelLarge,
