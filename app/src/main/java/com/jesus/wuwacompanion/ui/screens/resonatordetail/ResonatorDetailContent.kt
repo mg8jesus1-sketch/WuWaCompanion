@@ -28,8 +28,9 @@ import com.jesus.wuwacompanion.ui.components.RarityStars
 import com.jesus.wuwacompanion.ui.components.RemoteImage
 import com.jesus.wuwacompanion.ui.components.SectionHeader
 import com.jesus.wuwacompanion.ui.components.StatRow
-import com.jesus.wuwacompanion.ui.components.TagChip
+import com.jesus.wuwacompanion.ui.components.WeaponBadge
 import com.jesus.wuwacompanion.ui.theme.Night
+import com.jesus.wuwacompanion.ui.theme.Violet
 import com.jesus.wuwacompanion.ui.theme.attributeColor
 
 /** Ficha completa: imagen destacada, datos, cita, descripción y habilidades si existen. */
@@ -37,15 +38,15 @@ import com.jesus.wuwacompanion.ui.theme.attributeColor
 fun ResonatorDetailContent(resonator: Resonator) {
     val accent = attributeColor(resonator.attribute)
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        Box(Modifier.fillMaxWidth().height(360.dp)) {
+        Box(Modifier.fillMaxWidth().height(420.dp)) {
             RemoteImage(resonator.imageUrl, resonator.name, Modifier.fillMaxSize())
             Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color.Transparent, Night))))
             Column(Modifier.align(Alignment.BottomStart).padding(16.dp)) {
                 RarityStars(resonator.rarity, size = 18.dp)
-                Text(resonator.name, style = MaterialTheme.typography.headlineMedium)
+                Text(resonator.name, style = MaterialTheme.typography.displaySmall.copy(letterSpacing = androidx.compose.ui.unit.TextUnit.Unspecified), color = com.jesus.wuwacompanion.ui.theme.TextPrimary)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 6.dp)) {
                     AttributeBadge(resonator.attribute)
-                    TagChip(resonator.weapon, MaterialTheme.colorScheme.secondary)
+                    WeaponBadge(resonator.weapon)
                 }
             }
         }
@@ -55,7 +56,7 @@ fun ResonatorDetailContent(resonator: Resonator) {
                     "“${resonator.quote}”",
                     style = MaterialTheme.typography.bodyLarge,
                     fontStyle = FontStyle.Italic,
-                    color = accent,
+                    color = Violet,
                 )
             }
             SectionHeader("Datos")
@@ -71,7 +72,7 @@ fun ResonatorDetailContent(resonator: Resonator) {
             }
             if (resonator.description.isNotBlank()) {
                 SectionHeader("Descripción")
-                Text(resonator.description, style = MaterialTheme.typography.bodyMedium)
+                Text(resonator.description, style = MaterialTheme.typography.bodyMedium, color = com.jesus.wuwacompanion.ui.theme.TextSecondary)
             }
             SectionHeader("Habilidades")
             if (resonator.skills.isEmpty()) {

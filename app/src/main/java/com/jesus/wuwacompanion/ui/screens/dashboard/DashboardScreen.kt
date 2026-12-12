@@ -9,8 +9,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.GraphicEq
+import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -21,9 +23,12 @@ import com.jesus.wuwacompanion.navigation.TopLevelDestination
 import com.jesus.wuwacompanion.ui.components.ErrorView
 import com.jesus.wuwacompanion.ui.components.LoadingView
 import com.jesus.wuwacompanion.ui.components.SectionHeader
+import com.jesus.wuwacompanion.ui.theme.Cyan
+import com.jesus.wuwacompanion.ui.theme.Violet
 import com.jesus.wuwacompanion.uistate.DashboardData
 import com.jesus.wuwacompanion.uistate.UiState
 import com.jesus.wuwacompanion.viewmodel.DashboardViewModel
+import androidx.compose.ui.graphics.Color
 
 @Composable
 fun DashboardScreen(
@@ -40,31 +45,33 @@ fun DashboardScreen(
 }
 
 @Composable
-private fun DashboardContent(
+internal fun DashboardContent(
     data: DashboardData,
     onOpenResonator: (String) -> Unit,
     onOpenSection: (TopLevelDestination) -> Unit,
 ) {
-    LazyColumn(contentPadding = PaddingValues(vertical = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    LazyColumn(contentPadding = PaddingValues(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        item { HeroHeader(username = data.username, imageUrl = data.featured.firstOrNull()?.imageUrl) }
         item {
-            Column16 {
-                Text("BIENVENIDO,", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text(data.username.ifBlank { "Rover" }, style = MaterialTheme.typography.headlineMedium)
-            }
-        }
-        item {
-            Row(Modifier.padding(horizontal = 16.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                StatTile("Resonadores", data.resonatorCount, TopLevelDestination.Resonators, onOpenSection, Modifier.weight(1f))
-                StatTile("Armas", data.weaponCount, TopLevelDestination.Weapons, onOpenSection, Modifier.weight(1f))
-                StatTile("Ecos", data.echoCount, TopLevelDestination.Echoes, onOpenSection, Modifier.weight(1f))
+            Row(Modifier.padding(horizontal = 16.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                StatTile("Resonadores", data.resonatorCount, Icons.Rounded.AutoAwesome, Violet, TopLevelDestination.Resonators, onOpenSection, Modifier.weight(1f))
+                StatTile("Armas", data.weaponCount, Icons.Rounded.Shield, Cyan, TopLevelDestination.Weapons, onOpenSection, Modifier.weight(1f))
+                StatTile("Ecos", data.echoCount, Icons.Rounded.GraphicEq, Color(0xFF4DE3C2), TopLevelDestination.Echoes, onOpenSection, Modifier.weight(1f))
             }
         }
         if (data.featured.isNotEmpty()) {
-            item { SectionHeader("Resonadores destacados", Modifier.padding(horizontal = 16.dp)) }
+            item {
+                SectionHeader(
+                    "Resonadores destacados",
+                    Modifier.padding(horizontal = 16.dp),
+                    actionLabel = "Ver todos",
+                    onAction = { onOpenSection(TopLevelDestination.Resonators) },
+                )
+            }
             item {
                 LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     items(data.featured, key = { it.id }) { resonator ->
-                        FeaturedResonatorCard(resonator, onClick = { onOpenResonator(resonator.id) }, modifier = Modifier.width(150.dp))
+                        FeaturedResonatorCard(resonator, onClick = { onOpenResonator(resonator.id) }, modifier = Modifier.width(132.dp))
                     }
                 }
             }
@@ -76,9 +83,4 @@ private fun DashboardContent(
             }
         }
     }
-}
-
-@Composable
-private fun Column16(content: @Composable () -> Unit) {
-    androidx.compose.foundation.layout.Column(Modifier.padding(horizontal = 16.dp)) { content() }
 }

@@ -11,7 +11,17 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import com.jesus.wuwacompanion.ui.theme.Cyan
+import com.jesus.wuwacompanion.ui.theme.CyanDim
+import com.jesus.wuwacompanion.ui.theme.NightSurface
+import com.jesus.wuwacompanion.ui.theme.TextPrimary
+import com.jesus.wuwacompanion.ui.theme.TextSecondary
+import com.jesus.wuwacompanion.ui.theme.Violet
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
@@ -43,6 +53,7 @@ fun AppNavHost() {
     WuWaBackground {
         Scaffold(
             containerColor = Color.Transparent,
+            contentColor = MaterialTheme.colorScheme.onBackground,
             bottomBar = {
                 if (currentTab != null) WuWaBottomBar(currentTab, navigator::switchTab)
             },
@@ -110,16 +121,29 @@ fun AppNavHost() {
 
 @Composable
 private fun WuWaBottomBar(current: TopLevelDestination, onSelect: (TopLevelDestination) -> Unit) {
-    NavigationBar(containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.95f)) {
+    NavigationBar(
+        containerColor = NightSurface.copy(alpha = 0.97f),
+        modifier = Modifier.drawBehind {
+            drawLine(
+                brush = Brush.horizontalGradient(listOf(Color.Transparent, Violet, Cyan, Color.Transparent)),
+                start = Offset(0f, 0f),
+                end = Offset(size.width, 0f),
+                strokeWidth = 1.dp.toPx(),
+            )
+        },
+    ) {
         TopLevelDestination.entries.forEach { destination ->
             NavigationBarItem(
                 selected = destination == current,
                 onClick = { if (destination != current) onSelect(destination) },
                 icon = { Icon(destination.icon, contentDescription = destination.label) },
-                label = { Text(destination.label, style = MaterialTheme.typography.labelSmall) },
+                label = { Text(destination.label, style = MaterialTheme.typography.labelSmall, maxLines = 1) },
                 colors = NavigationBarItemDefaults.colors(
-                    selectedIconColor = MaterialTheme.colorScheme.onPrimary,
-                    indicatorColor = MaterialTheme.colorScheme.primary,
+                    selectedIconColor = TextPrimary,
+                    selectedTextColor = Cyan,
+                    indicatorColor = CyanDim,
+                    unselectedIconColor = TextSecondary,
+                    unselectedTextColor = TextSecondary,
                 ),
             )
         }

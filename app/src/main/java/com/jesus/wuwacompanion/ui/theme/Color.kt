@@ -2,17 +2,18 @@ package com.jesus.wuwacompanion.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Paleta oscura y tecnológica: azul noche con acentos cian luminosos y dorado.
-val Night = Color(0xFF0B0E14)
-val NightSurface = Color(0xFF121722)
-val NightSurfaceHigh = Color(0xFF1A2130)
-val NightOutline = Color(0xFF2A3446)
-val Cyan = Color(0xFF4FE3E8)
-val CyanDim = Color(0xFF1F8C96)
-val Gold = Color(0xFFE6C36A)
-val Violet = Color(0xFF9B7CFF)
-val TextPrimary = Color(0xFFE8EEF6)
-val TextSecondary = Color(0xFF9AA7BA)
+// Paleta neón: azul noche con matices morados, acentos azul eléctrico y violeta, y dorado.
+val Night = Color(0xFF080A1C)
+val NightSurface = Color(0xFF111433)
+val NightSurfaceHigh = Color(0xFF1A1E47)
+val NightOutline = Color(0xFF2E3375)
+val Cyan = Color(0xFF52C7FF)
+val CyanDim = Color(0xFF2A5FD8)
+val Gold = Color(0xFFFFC94A)
+val Violet = Color(0xFFA77BFF)
+val VioletDeep = Color(0xFF3A1D8F)
+val TextPrimary = Color(0xFFF2F4FF)
+val TextSecondary = Color(0xFFAEB4D9)
 val ErrorRed = Color(0xFFFF6B7A)
 
 // Rareza

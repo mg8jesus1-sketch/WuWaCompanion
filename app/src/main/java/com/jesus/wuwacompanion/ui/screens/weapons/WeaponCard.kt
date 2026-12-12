@@ -5,6 +5,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -17,28 +20,31 @@ import com.jesus.wuwacompanion.model.Weapon
 import com.jesus.wuwacompanion.ui.components.GlowCard
 import com.jesus.wuwacompanion.ui.components.RarityStars
 import com.jesus.wuwacompanion.ui.components.RemoteImage
-import com.jesus.wuwacompanion.ui.components.TagChip
+import com.jesus.wuwacompanion.ui.theme.Cyan
+import com.jesus.wuwacompanion.ui.theme.TextPrimary
+import com.jesus.wuwacompanion.ui.theme.TextSecondary
 import com.jesus.wuwacompanion.ui.theme.rarityColor
 
-/** Fila de arma: icono, nombre, tipo, rareza y ATK máximo. */
+/** Fila de arma: imagen, nombre, rareza y tipo, ATK máximo y flecha. */
 @Composable
 fun WeaponCard(weapon: Weapon, onClick: () -> Unit, modifier: Modifier = Modifier) {
     GlowCard(modifier.fillMaxWidth(), accent = rarityColor(weapon.rarity), onClick = onClick) {
         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            RemoteImage(weapon.imageUrl, weapon.name, Modifier.size(72.dp), contentScale = ContentScale.Fit)
+            RemoteImage(weapon.imageUrl, weapon.name, Modifier.size(64.dp), contentScale = ContentScale.Fit)
             Column(Modifier.padding(start = 12.dp).weight(1f)) {
-                Text(weapon.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                RarityStars(weapon.rarity, size = 12.dp)
-                Row(Modifier.padding(top = 4.dp)) {
-                    TagChip(weapon.type, MaterialTheme.colorScheme.secondary)
+                Text(weapon.name, style = MaterialTheme.typography.titleMedium, color = TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    RarityStars(weapon.rarity, size = 12.dp)
+                    Text(weapon.type, style = MaterialTheme.typography.bodySmall, color = TextSecondary, modifier = Modifier.padding(start = 8.dp))
                 }
             }
             weapon.stats?.maxAtk?.let {
                 Column(horizontalAlignment = Alignment.End) {
-                    Text("ATK", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Text(it.toString(), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
+                    Text("ATK", style = MaterialTheme.typography.labelSmall, color = TextSecondary)
+                    Text(it.toString(), style = MaterialTheme.typography.titleLarge, color = Cyan)
                 }
             }
+            Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null, tint = TextSecondary, modifier = Modifier.padding(start = 4.dp))
         }
     }
 }
