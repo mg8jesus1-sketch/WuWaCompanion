@@ -9,8 +9,6 @@ import com.jesus.wuwacompanion.data.repository.DataResult
 import com.jesus.wuwacompanion.data.repository.FavoritesRepository
 import com.jesus.wuwacompanion.uistate.SplashUiState
 import com.jesus.wuwacompanion.uistate.toMessage
-import kotlinx.coroutines.async
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -32,9 +30,8 @@ class SplashViewModel(
     fun checkSession() {
         _uiState.value = SplashUiState.Loading
         viewModelScope.launch {
-            val minimumSplash = async { delay(SPLASH_MIN_MS) }
+            // La duración mínima la marca la animación de la pantalla, no el ViewModel.
             val result = authRepository.restoreSession()
-            minimumSplash.await()
             _uiState.value = when (result) {
                 is DataResult.Success -> if (result.data == null) {
                     SplashUiState.GoToLogin
@@ -48,8 +45,6 @@ class SplashViewModel(
     }
 
     companion object {
-        private const val SPLASH_MIN_MS = 1200L
-
         val Factory = viewModelFactory {
             initializer {
                 val c = appContainer()

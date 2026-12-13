@@ -6,7 +6,6 @@ import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -15,6 +14,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.jesus.wuwacompanion.ui.screens.login.AuthLayout
 import com.jesus.wuwacompanion.ui.screens.login.AuthTextField
+import com.jesus.wuwacompanion.ui.screens.login.FooterLink
 import com.jesus.wuwacompanion.ui.screens.login.PasswordField
 import com.jesus.wuwacompanion.ui.screens.login.SubmitButton
 import com.jesus.wuwacompanion.uistate.AuthFormState
@@ -56,7 +56,7 @@ private fun RegisterContent(
     onBack: () -> Unit,
 ) {
     val loading = state == AuthUiState.Loading
-    AuthLayout(title = "Crear cuenta", subtitle = "Registra tu identidad de Resonador") {
+    AuthLayout(heading = "Crear cuenta") {
         AuthTextField(form.username, onUsernameChange, "Nombre de usuario", Icons.Rounded.Person, form.usernameError, enabled = !loading)
         AuthTextField(form.email, onEmailChange, "Correo", Icons.Rounded.Email, form.emailError, keyboardType = KeyboardType.Email, enabled = !loading)
         PasswordField(form.password, onPasswordChange, "Contraseña", Icons.Rounded.Lock, form.passwordError, enabled = !loading)
@@ -65,6 +65,6 @@ private fun RegisterContent(
             Text(state.message, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
         }
         SubmitButton("Registrarme", loading, onSubmit)
-        TextButton(onClick = onBack, enabled = !loading) { Text("Ya tengo cuenta") }
+        FooterLink("¿Ya tienes una cuenta?", "Inicia sesión", enabled = !loading, onClick = onBack)
     }
 }

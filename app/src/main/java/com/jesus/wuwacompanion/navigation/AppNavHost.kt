@@ -1,5 +1,9 @@
 package com.jesus.wuwacompanion.navigation
 
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -72,7 +76,7 @@ fun AppNavHost() {
                             onGoToHome = { navigator.resetTo(DashboardRoute) },
                         )
                     }
-                    entry<LoginRoute> {
+                    entry<LoginRoute>(metadata = FadeAfterSplash) {
                         LoginScreen(
                             onLoggedIn = { navigator.resetTo(DashboardRoute) },
                             onGoToRegister = { navigator.navigate(RegisterRoute) },
@@ -84,7 +88,7 @@ fun AppNavHost() {
                             onBack = navigator::goBack,
                         )
                     }
-                    entry<DashboardRoute> {
+                    entry<DashboardRoute>(metadata = FadeAfterSplash) {
                         DashboardScreen(
                             onOpenResonator = { navigator.navigate(ResonatorDetailRoute(it)) },
                             onOpenSection = navigator::switchTab,
@@ -116,6 +120,14 @@ fun AppNavHost() {
             )
         }
     }
+}
+
+/**
+ * Login e Inicio entran con un fundido simple. Así, tras el fade out de la Splash,
+ * la pantalla principal aparece sin deslizamientos.
+ */
+private val FadeAfterSplash: Map<String, Any> = NavDisplay.transitionSpec {
+    fadeIn(tween(400)) togetherWith fadeOut(tween(200))
 }
 
 @Composable

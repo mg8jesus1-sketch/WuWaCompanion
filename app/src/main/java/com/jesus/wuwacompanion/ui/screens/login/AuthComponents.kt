@@ -12,6 +12,8 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.TextFieldColors
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -24,6 +26,25 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.input.KeyboardType
+import com.jesus.wuwacompanion.ui.theme.Gold
+import com.jesus.wuwacompanion.ui.theme.Night
+import com.jesus.wuwacompanion.ui.theme.NightOutline
+import com.jesus.wuwacompanion.ui.theme.TextSecondary
+
+/** Campos translúcidos con borde fino e iconos dorados, como en la referencia. */
+@Composable
+private fun authFieldColors(): TextFieldColors = OutlinedTextFieldDefaults.colors(
+    unfocusedContainerColor = Night.copy(alpha = 0.65f),
+    focusedContainerColor = Night.copy(alpha = 0.8f),
+    disabledContainerColor = Night.copy(alpha = 0.5f),
+    unfocusedBorderColor = NightOutline,
+    focusedBorderColor = Gold.copy(alpha = 0.8f),
+    unfocusedLeadingIconColor = Gold,
+    focusedLeadingIconColor = Gold,
+    unfocusedLabelColor = TextSecondary,
+    focusedLabelColor = Gold,
+    cursorColor = Gold,
+)
 
 /** Campo de texto del formulario con icono y mensaje de error. Lo usan Login y Registro. */
 @Composable
@@ -47,7 +68,8 @@ fun AuthTextField(
         supportingText = error?.let { { Text(it) } },
         singleLine = true,
         enabled = enabled,
-        shape = MaterialTheme.shapes.medium,
+        shape = MaterialTheme.shapes.large,
+        colors = authFieldColors(),
         modifier = modifier.fillMaxWidth(),
     )
 }
@@ -90,7 +112,8 @@ fun PasswordField(
         isError = error != null,
         supportingText = error?.let { { Text(it) } },
         enabled = enabled,
-        shape = MaterialTheme.shapes.medium,
+        shape = MaterialTheme.shapes.large,
+        colors = authFieldColors(),
         modifier = modifier.fillMaxWidth(),
     )
 }
