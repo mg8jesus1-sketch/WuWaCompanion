@@ -13,6 +13,12 @@ val CyanDim = Color(0xFF2A5FD8)
 val Gold = Color(0xFFFFC94A)
 val Violet = Color(0xFFA77BFF)
 val VioletDeep = Color(0xFF3A1D8F)
+
+// Login "Mareas del API": contornos azul hielo / violeta y botón degradado azul-violeta suave.
+val IceBlue = Color(0xFFA9CFFF)
+val LavenderLink = Color(0xFFC3A8FF)
+val TideBlue = Color(0xFF4C68D6)
+val TideViolet = Color(0xFF7A5BD9)
 val TextPrimary = Color(0xFFF2F4FF)
 val TextSecondary = Color(0xFFAEB4D9)
 val ErrorRed = Color(0xFFFF6B7A)

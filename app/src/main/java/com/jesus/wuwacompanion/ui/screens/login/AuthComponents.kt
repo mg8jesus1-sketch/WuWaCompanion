@@ -2,6 +2,7 @@ package com.jesus.wuwacompanion.ui.screens.login
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.KeyboardActionHandler
 import androidx.compose.foundation.text.input.TextObfuscationMode
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material.icons.Icons
@@ -24,7 +25,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import com.jesus.wuwacompanion.ui.theme.Gold
 import com.jesus.wuwacompanion.ui.theme.Night
@@ -33,7 +36,7 @@ import com.jesus.wuwacompanion.ui.theme.TextSecondary
 
 /** Campos translúcidos con borde fino e iconos dorados, como en la referencia. */
 @Composable
-private fun authFieldColors(): TextFieldColors = OutlinedTextFieldDefaults.colors(
+internal fun authFieldColors(): TextFieldColors = OutlinedTextFieldDefaults.colors(
     unfocusedContainerColor = Night.copy(alpha = 0.65f),
     focusedContainerColor = Night.copy(alpha = 0.8f),
     disabledContainerColor = Night.copy(alpha = 0.5f),
@@ -57,19 +60,22 @@ fun AuthTextField(
     modifier: Modifier = Modifier,
     keyboardType: KeyboardType = KeyboardType.Text,
     enabled: Boolean = true,
+    imeAction: ImeAction = ImeAction.Default,
+    colors: TextFieldColors = authFieldColors(),
+    shape: Shape = MaterialTheme.shapes.large,
 ) {
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
         label = { Text(label) },
         leadingIcon = { Icon(icon, contentDescription = null) },
-        keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
+        keyboardOptions = KeyboardOptions(keyboardType = keyboardType, imeAction = imeAction),
         isError = error != null,
         supportingText = error?.let { { Text(it) } },
         singleLine = true,
         enabled = enabled,
-        shape = MaterialTheme.shapes.large,
-        colors = authFieldColors(),
+        shape = shape,
+        colors = colors,
         modifier = modifier.fillMaxWidth(),
     )
 }
@@ -87,6 +93,9 @@ fun PasswordField(
     error: String?,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    onDone: (() -> Unit)? = null,
+    colors: TextFieldColors = authFieldColors(),
+    shape: Shape = MaterialTheme.shapes.large,
 ) {
     val state = rememberTextFieldState(value)
     val currentOnChange by rememberUpdatedState(onValueChange)
@@ -112,8 +121,13 @@ fun PasswordField(
         isError = error != null,
         supportingText = error?.let { { Text(it) } },
         enabled = enabled,
-        shape = MaterialTheme.shapes.large,
-        colors = authFieldColors(),
+        keyboardOptions = KeyboardOptions(
+            keyboardType = KeyboardType.Password,
+            imeAction = if (onDone != null) ImeAction.Done else ImeAction.Default,
+        ),
+        onKeyboardAction = onDone?.let { done -> KeyboardActionHandler { done() } },
+        shape = shape,
+        colors = colors,
         modifier = modifier.fillMaxWidth(),
     )
 }

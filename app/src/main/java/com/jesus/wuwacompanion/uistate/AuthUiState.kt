@@ -7,15 +7,3 @@ sealed interface AuthUiState {
     data object Success : AuthUiState
     data class Error(val message: String) : AuthUiState
 }
-
-/** Campos del formulario y sus errores de validación local. */
-data class AuthFormState(
-    val username: String = "",
-    val email: String = "",
-    val password: String = "",
-    val confirmPassword: String = "",
-    val usernameError: String? = null,
-    val emailError: String? = null,
-    val passwordError: String? = null,
-    val confirmPasswordError: String? = null,
-)

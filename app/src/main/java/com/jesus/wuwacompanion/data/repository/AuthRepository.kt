@@ -22,8 +22,15 @@ class AuthRepository(
         session?.let { User(it.userId, it.username, it.email, createdAt = "") }
     }
 
-    suspend fun login(email: String, password: String): DataResult<User> =
-        safeApiCall { api.login(LoginRequestDto(email.trim(), password)) }.persist()
+    /** Preferencia guardada de "Recordar sesión", para inicializar la casilla del Login. */
+    val rememberMe: Flow<Boolean> = sessionStorage.rememberMe
+
+    /**
+     * POST /auth/login. Con [remember] = true el token se guarda en DataStore;
+     * si no, solo vive en memoria hasta cerrar la app.
+     */
+    suspend fun login(email: String, password: String, remember: Boolean = true): DataResult<User> =
+        safeApiCall { api.login(LoginRequestDto(email.trim(), password)) }.persist(remember)
 
     suspend fun register(username: String, email: String, password: String): DataResult<User> =
         safeApiCall { api.register(RegisterRequestDto(username.trim(), email.trim(), password)) }.persist()
@@ -48,10 +55,10 @@ class AuthRepository(
 
     suspend fun logout() = sessionStorage.clear()
 
-    private suspend fun DataResult<AuthResponseDto>.persist(): DataResult<User> = when (this) {
+    private suspend fun DataResult<AuthResponseDto>.persist(remember: Boolean = true): DataResult<User> = when (this) {
         is DataResult.Success -> {
             val user = data.user.toModel()
-            sessionStorage.save(StoredSession(data.token, user.id, user.username, user.email))
+            sessionStorage.save(StoredSession(data.token, user.id, user.username, user.email), remember)
             DataResult.Success(user)
         }
         is DataResult.Failure -> this

@@ -4,6 +4,8 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -20,14 +22,20 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import com.jesus.wuwacompanion.R
+import com.jesus.wuwacompanion.ui.theme.Night
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.jesus.wuwacompanion.ui.components.ErrorView
-import com.jesus.wuwacompanion.ui.components.RuinsBackdrop
 import com.jesus.wuwacompanion.ui.components.TitleLockup
 import com.jesus.wuwacompanion.ui.theme.TextSecondary
 import com.jesus.wuwacompanion.uistate.SplashUiState
@@ -98,10 +106,10 @@ fun SplashScreen(
     }
 
     Box(Modifier.fillMaxSize().graphicsLayer { alpha = screenAlpha.value }) {
-        Box(Modifier.fillMaxSize().graphicsLayer { alpha = backgroundAlpha.value }) { RuinsBackdrop() }
+        Box(Modifier.fillMaxSize().graphicsLayer { alpha = backgroundAlpha.value }) { SplashBackground() }
         TitleLockup(
             Modifier
-                .align(Alignment.Center)
+                .align(BiasAlignment(0f, 0.5f))
                 .graphicsLayer {
                     alpha = titleAlpha.value
                     scaleX = titleScale.value
@@ -112,6 +120,35 @@ fun SplashScreen(
             Modifier
                 .align(Alignment.BottomCenter)
                 .graphicsLayer { alpha = titleAlpha.value },
+        )
+    }
+}
+
+/**
+ * Póster de res/drawable-nodpi/splash_background.png a pantalla completa, con un velo
+ * oscuro en la mitad inferior para que el título y el pie se lean bien.
+ */
+@Composable
+private fun SplashBackground() {
+    Box(Modifier.fillMaxSize().background(Night)) {
+        Image(
+            painter = painterResource(R.drawable.splash_background),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            alignment = Alignment.TopCenter,
+            modifier = Modifier.fillMaxSize(),
+        )
+        Box(
+            Modifier
+                .fillMaxSize()
+                .background(
+                    Brush.verticalGradient(
+                        0f to Night.copy(alpha = 0.35f),
+                        0.35f to Color.Transparent,
+                        0.62f to Night.copy(alpha = 0.55f),
+                        1f to Night.copy(alpha = 0.92f),
+                    ),
+                ),
         )
     }
 }

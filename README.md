@@ -102,3 +102,18 @@ Todas las pantallas de datos muestran carga, error con botón de reintentar y es
 
 - Los datos del juego vienen de un conjunto de la comunidad: algunos campos dicen "Unknown" y la mayoría de resonadores no tienen habilidades. La app muestra lo que haya.
 - `release` usa la misma `BASE_URL` local hasta que la API se despliegue en un servidor público.
+
+## Login "Mareas del API"
+
+- Usa `POST /api/auth/login` (`{email, password}` → `{token, user}`) y, al abrir la app, `GET /api/auth/me` para validar el token guardado.
+- **Recordar sesión** activado: el token se guarda en DataStore y la Splash entra directa al Inicio. Desactivado: el token vive solo en memoria y al cerrar la app hay que volver a entrar.
+- Fondo: `app/src/main/res/drawable-nodpi/login_background.png`. Splash: `drawable-nodpi/splash_background.png`.
+
+### Lo que falta en el backend (la UI ya está lista)
+
+| Función | Qué necesita wuwa-api | Qué necesita la app |
+|---|---|---|
+| Recuperar contraseña | `POST /api/auth/forgot-password {email}` que envíe un código o enlace por correo (requiere un servicio SMTP), y `POST /api/auth/reset-password {token, password}` | Llamar a esos endpoints desde el diálogo de "¿Olvidaste tu contraseña?" |
+| Continuar con Google | `POST /api/auth/google {idToken}` que verifique el ID token con Google (`google-auth-library`) y devuelva `{token, user}` como el login normal | Cliente OAuth en Google Cloud (tipo Android con el SHA-1 del keystore + tipo Web), dependencias de Credential Manager (`androidx.credentials`, `googleid`) |
+
+Mientras no existan, los botones muestran un aviso y no simulan ninguna autenticación.
